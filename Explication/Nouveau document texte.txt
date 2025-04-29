@@ -1,0 +1,104 @@
+Le code que vous avez fourni est un jeu de mémoire (Memory Game) développé avec la bibliothèque SFML en C++. Voici une analyse détaillée du comportement attendu et des résultats lorsque ce programme est exécuté :
+
+---
+
+### **1. Initialisation et Écran de Démarrage**
+- Lorsque le programme démarre, une fenêtre graphique apparaît avec les dimensions définies par `WINDOW_WIDTH` et `WINDOW_HEIGHT`.
+- Un bouton "Start Game" est affiché au centre de l'écran. Ce bouton est représenté par un rectangle vert avec le texte "Start Game" en noir.
+- Le jeu n'est pas encore lancé (`gameStarted = false`), donc l'utilisateur doit cliquer sur le bouton pour démarrer une partie.
+
+**Résultat attendu :**
+- L'utilisateur voit un écran de démarrage avec un bouton interactif. Aucune carte n'est visible à ce stade.
+
+---
+
+### **2. Début de la Partie**
+Lorsque l'utilisateur clique sur le bouton "Start Game" :
+- Les cartes sont initialisées et mélangées aléatoirement grâce à la fonction `initializeCards`.
+- Chaque paire de cartes partage la même texture (image), mais toutes les cartes sont initialement masquées (seul le dos des cartes est visible).
+- Un chronomètre commence à décompter à partir de `TIME_LIMIT` secondes (60 secondes dans ce cas).
+
+**Résultat attendu :**
+- Une grille de 4x4 cartes (16 cartes) est affichée à l'écran.
+- Le dos des cartes est visible, et chaque carte est positionnée de manière régulière dans la fenêtre.
+- Un score initial de `0` est affiché en haut à gauche, et le temps restant est affiché en haut à droite.
+
+---
+
+### **3. Mécanique de Jeu**
+Le joueur peut cliquer sur deux cartes pour les révéler :
+- Si les deux cartes révélées ont la même image (même `id`), elles restent visibles et sont marquées comme "matched". Le score augmente de 1.
+- Si les deux cartes révélées ont des images différentes, elles sont masquées après une courte pause (1 seconde).
+- Le joueur ne peut pas cliquer sur plus de deux cartes à la fois.
+
+**Résultat attendu :**
+- Le joueur interagit avec les cartes en cliquant dessus.
+- Les paires correctement identifiées restent visibles, tandis que les tentatives incorrectes sont immédiatement masquées après la pause.
+- Le score augmente à chaque paire correctement identifiée.
+
+---
+
+### **4. Fin de la Partie**
+La partie se termine dans deux cas :
+1. **Victoire** : Toutes les paires ont été trouvées avant la fin du temps imparti.
+   - Un message "Vous avez gagné !" apparaît en vert.
+   - Le score final est affiché.
+2. **Défaite** : Le temps imparti est écoulé avant que toutes les paires ne soient trouvées.
+   - Un message "Temps écoulé !" apparaît en rouge.
+   - Le score final est affiché.
+
+**Résultat attendu :**
+- À la fin de la partie, l'utilisateur voit un écran indiquant s'il a gagné ou perdu, accompagné du score final.
+- L'utilisateur peut relancer une nouvelle partie en cliquant sur le bouton "Start Game".
+
+---
+
+### **5. Comportement Général**
+- **Gestion du temps** : Le temps restant est mis à jour en temps réel et affiché en haut à droite de l'écran.
+- **Affichage des cartes** : Les cartes sont affichées correctement, avec leur texture ou le dos de la carte selon leur état (`revealed`, `matched`).
+- **Scores et messages** : Le score et les messages de fin de partie sont clairs et bien placés.
+
+---
+
+### **Points Importants à Vérifier**
+1. **Chargement des ressources** :
+   - Les textures des cartes (`0.jpg` à `7.jpg`) et du dos des cartes (`back.jpg`) doivent être présentes dans le dossier spécifié (`E:/Loïc/ESTI/L2/C++/SFML_Project/assets/`).
+   - La police `font.ttf` doit également être chargée correctement.
+
+2. **Gestion des erreurs** :
+   - Si une texture ou la police ne peut pas être chargée, le programme affiche un message d'erreur et quitte.
+
+3. **Compatibilité SFML** :
+   - Assurez-vous que la version de SFML utilisée est compatible avec le code (par exemple, SFML 2.5.x).
+
+---
+
+### **Résultat Final Attendu**
+Lorsque le programme est exécuté :
+- L'utilisateur voit un jeu de mémoire fonctionnel avec une interface graphique intuitive.
+- Les cartes sont mélangées aléatoirement à chaque nouvelle partie.
+- Le joueur peut interagir avec les cartes pour trouver des paires tout en étant limité par un chronomètre.
+- À la fin de la partie, un écran de résultat clair indique si le joueur a gagné ou perdu, ainsi que son score final.
+
+---
+
+### **Problèmes Potentiels**
+1. **Chemin des fichiers** :
+   - Si le chemin absolu (`E:/Loïc/ESTI/L2/C++/SFML_Project/assets/`) n'existe pas ou est incorrect, les textures ne seront pas chargées.
+   - Solution : Utiliser des chemins relatifs ou vérifier que les fichiers sont bien placés.
+
+2. **Performances** :
+   - Si le nombre de cartes augmente (par exemple, une grille 8x8), le jeu pourrait devenir moins fluide. Optimisations possibles : limiter les appels redondants à `window.draw`.
+
+3. **Expérience utilisateur** :
+   - Ajouter des animations ou des effets sonores pourrait améliorer l'expérience utilisateur.
+
+---
+
+### **Conclusion**
+Ce programme implémente un jeu de mémoire complet et fonctionnel. Avec une interface graphique intuitive et des mécanismes de jeu bien conçus, il offre une expérience agréable pour l'utilisateur. En revanche, assurez-vous que toutes les ressources nécessaires (textures et polices) sont correctement configurées pour éviter les erreurs au lancement. 
+
+**Résultat final :**  
+$$
+\boxed{\text{Un jeu de mémoire fonctionnel avec une interface graphique interactive et un système de score basé sur le temps.}}
+$$
